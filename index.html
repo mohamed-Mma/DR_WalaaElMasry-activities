@@ -15,7 +15,7 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') {
+      if (t !== 'light' && t !== 'dark' && t !== 'glass') {
         t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       document.documentElement.setAttribute('data-theme', t);
@@ -27,7 +27,7 @@
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Light / Dark">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Dark / Light / Glass">
     <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   </button>
@@ -45,7 +45,7 @@
     <h1 class="main-title">INTERACTIVE<br>ACTIVITIES</h1>
     <p class="subtitle">Make it click by trying it yourself. Year 2 Baccalaureate Programming.</p>
     <div class="stats">
-      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Activities</span></div>
+      <div class="stat"><span class="stat-num">9</span><span class="stat-label">Activities</span></div>
       <div class="stat"><span class="stat-num">3</span><span class="stat-label">Chapters</span></div>
       <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Practice</span></div>
     </div>
@@ -64,7 +64,7 @@
       </div>
       <div class="header-right">
         <button class="back-btn" id="open-links" type="button">🔗 LINKS</button>
-        <span class="chapters-count">8 ACTIVITIES</span>
+        <span class="chapters-count">9 ACTIVITIES</span>
       </div>
     </header>
 
@@ -84,6 +84,15 @@
       <button class="chip" data-f="crypto" type="button">Cryptography</button>
       <button class="chip" data-f="incident" type="button">Incident Response</button>
       <button class="chip" data-f="web" type="button">Web Applications</button>
+    </div>
+
+    <div class="progress-map" id="progress-map" aria-label="Progress map">
+      <div class="progress-map-head">
+        <h3>Progress Map</h3>
+        <div class="progress-map-stats"><strong id="progress-done">0</strong> / <span id="progress-total">9</span> completed</div>
+      </div>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-bar-fill"></div></div>
+      <div class="progress-chapters" id="progress-chapters"></div>
     </div>
 
     <div class="activities-grid" id="activities-grid">
@@ -175,6 +184,17 @@
         <div class="card-topics"><span>HTTP</span><span>API</span><span>JSON</span></div>
         <a href="games/web-chat-simulator.html" class="card-btn">Start activity →</a>
       </article>
+
+      <article class="activity-card" data-cat="web" data-title="Frontend Rescue">
+        <div class="card-top">
+          <span class="card-badge">Chapter 3</span>
+          <span class="card-tag">Frontend Technology</span>
+        </div>
+        <h3>Frontend Rescue</h3>
+        <p>Rescue the broken student portal. Build HTML, CSS, JS, and fix responsive bugs.</p>
+        <div class="card-topics"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a href="games/frontend-rescue.html" class="card-btn">Start activity →</a>
+      </article>
     </div>
 
     <footer class="footer">
@@ -221,6 +241,7 @@
     </div>
   </section>
 
+  <script src="js/progress.js"></script>
   <script src="js/main.js"></script>
   <script src="js/share.js"></script>
   <script>
@@ -234,7 +255,8 @@
         { name: 'Incident Commander', path: 'games/incident-commander.html' },
         { name: 'Trace the Request', path: 'games/trace-the-request.html' },
         { name: 'Web App Architect', path: 'games/web-app-architect.html' },
-        { name: 'Web Chat Simulator', path: 'games/web-chat-simulator.html' }
+        { name: 'Web Chat Simulator', path: 'games/web-chat-simulator.html' },
+        { name: 'Frontend Rescue', path: 'games/frontend-rescue.html' }
       ];
       const box = document.getElementById('activity-links');
       if (!box) return;

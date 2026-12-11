@@ -44,6 +44,28 @@
   color-scheme: light;
 }
 
+/* Glassmorphism theme */
+:root[data-theme="glass"] {
+  --bg-main: #0c1222;
+  --bg-secondary: rgba(255, 255, 255, 0.06);
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --bg-card-hover: rgba(255, 255, 255, 0.14);
+  --accent: #60A5FA;
+  --accent-cyan: #22D3EE;
+  --accent-text: #67E8F9;
+  --accent-violet: #A78BFA;
+  --text-main: #F8FAFC;
+  --text-secondary: rgba(248, 250, 252, 0.72);
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --glow: rgba(96, 165, 250, 0.45);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --title-grad: linear-gradient(135deg, #fff 0%, #67E8F9 50%, #A78BFA 100%);
+  --btn-text: #fff;
+  color-scheme: dark;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -94,6 +116,115 @@ body {
 :root[data-theme="dark"] .icon-moon { display: none; }
 :root[data-theme="light"] .icon-sun { display: none; }
 :root[data-theme="light"] .icon-moon { display: block; }
+:root[data-theme="glass"] .icon-sun { display: none; }
+:root[data-theme="glass"] .icon-moon { display: block; }
+
+/* Glassmorphism surfaces */
+:root[data-theme="glass"] body {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(96,165,250,0.35), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(167,139,250,0.28), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 50% 90%, rgba(34,211,238,0.18), transparent 55%),
+    linear-gradient(160deg, #0a0f1c 0%, #121a2e 40%, #0c1528 100%);
+  background-attachment: fixed;
+}
+:root[data-theme="glass"] .bg-grid {
+  opacity: 0.35;
+}
+:root[data-theme="glass"] .bg-glow {
+  opacity: 0.75;
+  filter: blur(100px);
+}
+:root[data-theme="glass"] .theme-toggle,
+:root[data-theme="glass"] .lab-box,
+:root[data-theme="glass"] .activity-card,
+:root[data-theme="glass"] .score-bar,
+:root[data-theme="glass"] .preview-frame,
+:root[data-theme="glass"] .share-trigger,
+:root[data-theme="glass"] #share-btn,
+:root[data-theme="glass"] .toast {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="glass"] .activity-card:hover,
+:root[data-theme="glass"] .lab-box:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+:root[data-theme="glass"] .btn {
+  background: linear-gradient(135deg, rgba(96,165,250,0.85), rgba(34,211,238,0.75));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 20px rgba(96,165,250,0.35);
+  backdrop-filter: blur(8px);
+}
+:root[data-theme="glass"] .btn-secondary {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: var(--text-main);
+}
+:root[data-theme="glass"] .card-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+}
+:root[data-theme="glass"] .card-btn:hover {
+  background: rgba(96, 165, 250, 0.35);
+}
+:root[data-theme="glass"] input,
+:root[data-theme="glass"] select,
+:root[data-theme="glass"] textarea {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: var(--text-main);
+  backdrop-filter: blur(8px);
+}
+:root[data-theme="glass"] .result.success {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(74, 222, 128, 0.4);
+}
+:root[data-theme="glass"] .result.error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+:root[data-theme="glass"] .result.info {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+:root[data-theme="glass"] .stage-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+:root[data-theme="glass"] .stage-pill.active {
+  background: rgba(96, 165, 250, 0.25);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+:root[data-theme="glass"] .choice-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+}
+:root[data-theme="glass"] .choice-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+:root[data-theme="glass"] .preview-bar {
+  background: rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="glass"] .chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+:root[data-theme="glass"] .chip.on {
+  background: rgba(96, 165, 250, 0.3);
+  border-color: rgba(96, 165, 250, 0.55);
+}
 
 /* Intro */
 #intro-screen {
@@ -504,3 +635,132 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .game-nav > a { order: 0; }
 .game-nav .game-brand { order: 2; margin-inline-start: auto; }
 .game-nav .share-trigger { order: 1; }
+
+/* ===== Progress Map ===== */
+.progress-map {
+  margin: 0 0 1.75rem;
+  padding: 1.25rem 1.15rem 1.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.progress-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+.progress-map-head h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.progress-map-stats {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
+.progress-map-stats strong {
+  color: var(--accent-cyan);
+}
+.progress-bar-track {
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+.progress-chapters {
+  display: grid;
+  gap: 1.25rem;
+}
+.progress-chapter h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.65rem;
+}
+.progress-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+.progress-node {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  max-width: 100%;
+}
+.progress-node:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+.progress-node .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.progress-node.done {
+  border-color: rgba(34, 197, 94, 0.4);
+  color: var(--text-main);
+  background: rgba(34, 197, 94, 0.08);
+}
+.progress-node.done .dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+.progress-node .node-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent-cyan);
+  margin-inline-start: 0.15rem;
+}
+.progress-connector {
+  width: 14px;
+  height: 2px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.activity-card.done-card {
+  position: relative;
+}
+.activity-card.done-card::after {
+  content: '✓';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+/* Score card modal uses existing .modal */
+.modal.open { display: flex; }

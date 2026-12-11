@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Rescue | Dr. Walaa El-Masry</title>
+  <link rel="icon" type="image/webp" href="../assets/images/logo.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .score-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.75rem 1.1rem; margin-bottom: 1.25rem; flex-wrap: wrap;
+    }
+    .score-bar .score-val { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; color: var(--accent-cyan); font-weight: 600; }
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .stage-pill {
+      font-size: 0.72rem; padding: 0.28rem 0.55rem; border-radius: 999px;
+      background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .stage-pill.active { border-color: var(--accent); color: var(--accent-cyan); background: rgba(59,130,246,0.12); }
+    .stage-pill.done { border-color: rgba(34,197,94,0.4); color: #4ade80; }
+    .choice-grid { display: flex; flex-direction: column; gap: 0.55rem; }
+    .choice-btn {
+      text-align: left; padding: 0.85rem 1rem; border-radius: 10px; cursor: pointer;
+      background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-main);
+      font-family: inherit; font-size: 0.92rem; transition: border-color .15s, background .15s;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-card-hover); }
+    .choice-btn:disabled { opacity: 0.55; cursor: default; }
+    .choice-btn.correct { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.1); }
+    .choice-btn.wrong { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.08); }
+    .preview-frame {
+      background: #0f1220; border: 1px solid var(--border-strong); border-radius: 12px;
+      overflow: hidden; margin-top: 1rem; min-height: 160px;
+    }
+    .preview-bar {
+      display: flex; gap: 6px; padding: 8px 12px; background: #1a1f2e; border-bottom: 1px solid var(--border);
+    }
+    .preview-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .preview-dot.r { background: #f87171; } .preview-dot.y { background: #fbbf24; } .preview-dot.g { background: #4ade80; }
+    .preview-body { padding: 1rem 1.1rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+    .preview-body.fixed h2 { color: var(--text-main); font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.4rem; }
+    .preview-body.fixed .nav { display: flex; gap: 0.8rem; margin-bottom: 0.75rem; font-size: 0.8rem; color: var(--accent-cyan); }
+    .preview-body.fixed .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem; margin-top: 0.5rem; }
+    .preview-body.broken { opacity: 0.7; }
+    .preview-body.broken h2 { color: #f87171; text-decoration: line-through; }
+    .hint-btn { font-size: 0.8rem; margin-top: 0.6rem; }
+    .progress-track { height: 6px; background: var(--bg-secondary); border-radius: 999px; overflow: hidden; margin-bottom: 1.25rem; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-cyan)); transition: width .35s ease; border-radius: 999px; }
+    #stageArea { min-height: 280px; }
+  </style>
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'&&t!=='glass'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+
+  <div class="game-wrap">
+    <div class="game-nav">
+      <a href="../index.html">← All activities</a>
+      <div class="game-brand">
+        <span>Frontend Rescue</span>
+        <img src="../assets/images/logo.webp" alt="Dr. Walaa El-Masry">
+      </div>
+      <button type="button" class="share-trigger" id="share-btn" data-share>↗ SHARE</button>
+    </div>
+
+    <h1 class="game-title">Rescue the website</h1>
+    <p class="game-desc">The school learning portal is broken. Rebuild it stage by stage — HTML, CSS, JavaScript, semantic markup, and responsive design. Every decision changes the live preview.</p>
+
+    <div class="score-bar">
+      <div>Score: <span class="score-val" id="scoreVal">100</span></div>
+      <div style="color:var(--text-secondary);font-size:0.85rem;">Wrong −2 · Hint −1</div>
+      <div style="font-size:0.85rem;color:var(--text-secondary);">Stage <span id="stageNum">1</span> / 6</div>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+    <div class="stage-pills" id="stagePills">
+      <span class="stage-pill active" data-s="1">1 HTML</span>
+      <span class="stage-pill" data-s="2">2 CSS</span>
+      <span class="stage-pill" data-s="3">3 JS</span>
+      <span class="stage-pill" data-s="4">4 Semantic</span>
+      <span class="stage-pill" data-s="5">5 Responsive</span>
+      <span class="stage-pill" data-s="6">6 Bug Hunt</span>
+    </div>
+
+    <div class="lab-box">
+      <h3>Live Preview</h3>
+      <div class="preview-frame">
+        <div class="preview-bar">
+          <span class="preview-dot r"></span><span class="preview-dot y"></span><span class="preview-dot g"></span>
+          <span style="margin-left:8px;font-size:0.75rem;color:var(--text-secondary);">school-portal.local</span>
+        </div>
+        <div class="preview-body broken" id="previewBody">
+          <h2>School Portal</h2>
+          <p style="color:#f87171;">⚠ Page broken — missing structure, styles, and interactivity.</p>
+          <p>Buttons do nothing. Layout collapses on mobile. Semantic tags are missing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-box" id="stageArea">
+      <!-- filled by JS -->
+    </div>
+
+    <div id="finalBox" style="display:none;" class="lab-box">
+      <h3>Mission Complete</h3>
+      <div id="finalResult"></div>
+      <button class="btn" style="margin-top:1rem;" onclick="restartGame()">Play again</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : cur === 'light' ? 'glass' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    const stages = [
+      {
+        title: '① Build the Skeleton (HTML)',
+        intro: 'The page has no structure. Choose the correct HTML foundation.',
+        question: 'What should wrap the main content of the page?',
+        choices: [
+          { t: '<div> only — no other tags needed', ok: false, why: 'Divs alone give no meaning. Real pages need semantic structure.' },
+          { t: '<header>, <main>, and <footer>', ok: true, why: 'Correct! These semantic sections form the skeleton of a modern page.' },
+          { t: '<table> for the whole layout', ok: false, why: 'Tables are for data, not page layout.' }
+        ],
+        hint: 'Think of the page as a document: top, middle, bottom.',
+        preview: 'structure'
+      },
+      {
+        title: '② Make It Beautiful (CSS)',
+        intro: 'Structure is ready, but it looks plain and broken.',
+        question: 'How do you apply a blue accent color and spacing to the header?',
+        choices: [
+          { t: 'Write styles in a <style> tag or external .css file', ok: true, why: 'CSS controls appearance: colors, spacing, fonts, layout.' },
+          { t: 'Put color attributes inside every HTML tag', ok: false, why: 'Old presentational attributes are obsolete and hard to maintain.' },
+          { t: 'Use only JavaScript to change styles after load', ok: false, why: 'JS can change styles, but base design belongs in CSS.' }
+        ],
+        hint: 'Appearance is the job of CSS, not HTML or JS.',
+        preview: 'style'
+      },
+      {
+        title: '③ Bring It to Life (JavaScript)',
+        intro: 'Buttons still do nothing when clicked.',
+        question: 'How do you make a “Watch Lecture” button open a video modal?',
+        choices: [
+          { t: 'Add an onclick handler or addEventListener in JavaScript', ok: true, why: 'JavaScript handles behavior and interactivity.' },
+          { t: 'Add more CSS hover rules', ok: false, why: 'CSS can change appearance on hover, but not open modals or load data.' },
+          { t: 'Change the button text in HTML only', ok: false, why: 'Static HTML cannot respond to user actions.' }
+        ],
+        hint: 'Behavior and response to clicks = JavaScript.',
+        preview: 'behavior'
+      },
+      {
+        title: '④ Give It Meaning (Semantic HTML)',
+        intro: 'The page works, but screen readers and SEO struggle.',
+        question: 'Which is better for a list of course lessons?',
+        choices: [
+          { t: 'A series of <div> elements with class="lesson"', ok: false, why: 'Works visually, but has no built-in list meaning.' },
+          { t: '<ul> or <ol> with <li> for each lesson', ok: true, why: 'Semantic lists tell browsers and assistive tech that items form a list.' },
+          { t: '<p> tags separated by <br>', ok: false, why: 'Paragraphs are not the right structure for a list of items.' }
+        ],
+        hint: 'Choose tags that describe the meaning of the content.',
+        preview: 'semantic'
+      },
+      {
+        title: '⑤ Mobile Disaster (Responsive)',
+        intro: 'On a phone the layout collapses and text overflows.',
+        question: 'What is the first step toward a responsive layout?',
+        choices: [
+          { t: 'Add <meta name="viewport" content="width=device-width, initial-scale=1">', ok: true, why: 'The viewport meta tag tells mobile browsers to use the device width.' },
+          { t: 'Increase the font size of every element', ok: false, why: 'Bigger text alone does not fix layout or overflow.' },
+          { t: 'Remove all CSS and start over', ok: false, why: 'Too extreme — media queries and flexible units fix most issues.' }
+        ],
+        hint: 'Mobile browsers need to know the intended viewport width.',
+        preview: 'responsive'
+      },
+      {
+        title: '⑥ Final Boss: Bug Hunt',
+        intro: 'One last bug remains before launch.',
+        question: 'A button works on desktop but not on touch devices. Likely cause?',
+        choices: [
+          { t: 'The click handler only listens for mouse events, not touch/pointer', ok: true, why: 'Use pointer events or ensure touch is covered so mobile works too.' },
+          { t: 'The button text is too short', ok: false, why: 'Text length does not block touch events.' },
+          { t: 'The page is missing a <title> tag', ok: false, why: 'Title affects the tab name, not button behavior.' }
+        ],
+        hint: 'Think about the difference between mouse and finger input.',
+        preview: 'fixed'
+      }
+    ];
+
+    let score = 100;
+    let current = 0;
+    let answered = false;
+    let usedHint = false;
+
+    const previews = {
+      broken: `<h2>School Portal</h2><p style="color:#f87171;">⚠ Page broken — missing structure, styles, and interactivity.</p><p>Buttons do nothing. Layout collapses on mobile.</p>`,
+      structure: `<h2>School Portal</h2><div class="nav">Home · Courses · Profile</div><p>Skeleton in place: header, main, footer regions defined.</p><div class="card">Empty content area ready for styles…</div>`,
+      style: `<h2>School Portal</h2><div class="nav">Home · Courses · Profile</div><p style="color:var(--accent-cyan);">Accent colors and spacing applied.</p><div class="card">Styled card with proper margins and rounded corners.</div>`,
+      behavior: `<h2>School Portal</h2><div class="nav">Home · Courses · Profile</div><p>Buttons respond to clicks. Modal can open for lectures.</p><div class="card">▶ Watch Lecture (interactive)</div>`,
+      semantic: `<h2>School Portal</h2><div class="nav">Home · Courses · Profile</div><p>Semantic lists and landmarks improve accessibility.</p><div class="card"><ul style="margin-left:1.1rem;"><li>Intro to HTML</li><li>CSS Basics</li><li>JS Events</li></ul></div>`,
+      responsive: `<h2>School Portal</h2><div class="nav">Home · Courses · Profile</div><p>Viewport meta + flexible layout. Works on phone width.</p><div class="card">Responsive card stacks on small screens.</div>`,
+      fixed: `<h2>School Portal</h2><div class="nav">Home · Courses · Profile</div><p style="color:#4ade80;">✓ Portal ready for launch. All stages complete.</p><div class="card">Touch + mouse supported. Semantic. Responsive. Interactive.</div>`
+    };
+
+    function updateScore() {
+      document.getElementById('scoreVal').textContent = score;
+    }
+
+    function updatePills() {
+      document.querySelectorAll('.stage-pill').forEach(p => {
+        const s = +p.dataset.s;
+        p.classList.remove('active', 'done');
+        if (s < current + 1) p.classList.add('done');
+        if (s === current + 1) p.classList.add('active');
+      });
+      document.getElementById('stageNum').textContent = Math.min(current + 1, 6);
+      document.getElementById('progressFill').style.width = (current / 6 * 100) + '%';
+    }
+
+    function setPreview(key) {
+      const body = document.getElementById('previewBody');
+      body.className = 'preview-body ' + (key === 'broken' || key === 'structure' ? 'broken' : 'fixed');
+      if (key === 'fixed' || key === 'responsive' || key === 'semantic' || key === 'behavior' || key === 'style') {
+        body.classList.add('fixed');
+      }
+      body.innerHTML = previews[key] || previews.broken;
+    }
+
+    function renderStage() {
+      answered = false;
+      usedHint = false;
+      const s = stages[current];
+      updatePills();
+      const area = document.getElementById('stageArea');
+      area.innerHTML = `
+        <h3>${s.title}</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:0.85rem;">${s.intro}</p>
+        <p style="font-weight:600;margin-bottom:0.75rem;">${s.question}</p>
+        <div class="choice-grid" id="choices"></div>
+        <button type="button" class="btn btn-secondary hint-btn" id="hintBtn" onclick="showHint()">Need a hint (−1)</button>
+        <div id="feedback"></div>
+      `;
+      const grid = document.getElementById('choices');
+      s.choices.forEach((c, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = c.t;
+        btn.onclick = () => pick(i);
+        grid.appendChild(btn);
+      });
+    }
+
+    function showHint() {
+      if (usedHint || answered) return;
+      usedHint = true;
+      score = Math.max(0, score - 1);
+      updateScore();
+      const s = stages[current];
+      document.getElementById('feedback').innerHTML = `<div class="result info">Hint: ${s.hint}</div>`;
+      document.getElementById('hintBtn').disabled = true;
+    }
+
+    function pick(i) {
+      if (answered) return;
+      answered = true;
+      const s = stages[current];
+      const choice = s.choices[i];
+      const btns = document.querySelectorAll('.choice-btn');
+      btns.forEach((b, idx) => {
+        b.disabled = true;
+        if (s.choices[idx].ok) b.classList.add('correct');
+        if (idx === i && !choice.ok) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('feedback');
+      if (choice.ok) {
+        fb.innerHTML = `<div class="result success">${choice.why}</div>
+          <button class="btn" style="margin-top:0.85rem;" onclick="nextStage()">Continue →</button>`;
+        setPreview(s.preview);
+      } else {
+        score = Math.max(0, score - 2);
+        updateScore();
+        fb.innerHTML = `<div class="result error">${choice.why}</div>
+          <button class="btn" style="margin-top:0.85rem;" onclick="nextStage()">Continue anyway →</button>`;
+      }
+      document.getElementById('hintBtn').disabled = true;
+    }
+
+    function nextStage() {
+      current++;
+      if (current >= stages.length) {
+        finish();
+      } else {
+        renderStage();
+      }
+    }
+
+    function finish() {
+      document.getElementById('stageArea').style.display = 'none';
+      document.getElementById('finalBox').style.display = 'block';
+      document.getElementById('progressFill').style.width = '100%';
+      updatePills();
+      setPreview('fixed');
+      let rank = 'Rescue Cadet';
+      if (score >= 95) rank = 'Frontend Hero';
+      else if (score >= 85) rank = 'Senior Rescuer';
+      else if (score >= 70) rank = 'Solid Builder';
+      document.getElementById('finalResult').innerHTML = `
+        <div class="result success">
+          <strong>Portal launched successfully!</strong><br><br>
+          Final score: <strong>${score}</strong><br>
+          Rank: <strong>${rank}</strong><br><br>
+          You practiced the three pillars of frontend: <strong>HTML</strong> (structure), <strong>CSS</strong> (appearance), and <strong>JavaScript</strong> (behavior) — plus semantic markup and responsive design.
+        </div>`;
+      if (window.onActivitySuccess) onActivitySuccess(score, rank);
+    }
+
+    function restartGame() {
+      score = 100;
+      current = 0;
+      updateScore();
+      document.getElementById('stageArea').style.display = 'block';
+      document.getElementById('finalBox').style.display = 'none';
+      setPreview('broken');
+      renderStage();
+    }
+
+    // start
+    renderStage();
+  </script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/share.js"></script>
+</body>
+</html>
